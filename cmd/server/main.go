@@ -11,6 +11,7 @@ import (
 	"gorm.io/gorm"
 	"question-answer.com/internal/handlers"
 	"question-answer.com/internal/repositories"
+	"question-answer.com/internal/services"
 )
 
 func main() {
@@ -28,14 +29,17 @@ func main() {
 	questionRepo := repositories.NewQuestionRepo(db)
 	answerRepo := repositories.NewAnswerRepo(db)
 
-	questionHanlder := handlers.NewQuestionHandler(questionRepo)
-	answerHandler := handlers.NewAnswerHandler(answerRepo)
+	questionService := services.NewQuestionService(answerRepo, questionRepo)
+	answerService := services.NewAnswerService(answerRepo, questionRepo)
+
+	questionHanlder := handlers.NewQuestionHandler(questionService)
+	answerHandler := handlers.NewAnswerHandler(answerService)
 
 	r := chi.NewRouter()
 
 	r.Route("/questions", func(r chi.Router) {
 		r.Get("/", questionHanlder.ListQuestions)
-		r.Post("/", questionHanlder.CreateQuestions)
+		r.Post("/", questionHanlder.CreateQuestion)
 
 		r.Route("/{questionID}", func(r chi.Router) {
 			r.Get("/", questionHanlder.GetQuestionWithAnswers)
@@ -55,7 +59,7 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
-	slog.Info(fmt.Sprintf("Server starting on :%s", port))
+	slog.Info(fmt.Sprintf("server starting on :%s", port))
 	if err := http.ListenAndServe(":"+port, r); err != nil {
 		slog.Error("error running server", "err", err)
 		os.Exit(1)
