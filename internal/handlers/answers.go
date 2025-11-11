@@ -20,6 +20,10 @@ type answerHandler struct {
 	ar *repositories.AnswerRepo
 }
 
+func NewAnswerHandler(ar *repositories.AnswerRepo) *answerHandler {
+	return &answerHandler{ar: ar}
+}
+
 func (ah *answerHandler) CreateAnswer(w http.ResponseWriter, r *http.Request) {
 	var answer models.Answer
 
