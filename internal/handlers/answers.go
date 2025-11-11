@@ -2,73 +2,93 @@ package handlers
 
 import (
 	"encoding/json"
+	"log/slog"
 	"net/http"
 	"strconv"
 
 	"github.com/go-chi/chi/v5"
 	"question-answer.com/internal/models"
-	"question-answer.com/internal/repositories"
+	"question-answer.com/internal/services"
 )
 
-type AnswerHandler interface {
-	CreateAnswer(w http.ResponseWriter, r *http.Request)
-	DeleteAnswer(w http.ResponseWriter, r *http.Request)
-	GetAnswer(w http.ResponseWriter, r *http.Request)
+type AnswerHandler struct {
+	as *services.AnswerService
 }
 
-type answerHandler struct {
-	ar *repositories.AnswerRepo
+func NewAnswerHandler(as *services.AnswerService) *AnswerHandler {
+	return &AnswerHandler{as: as}
 }
 
-func NewAnswerHandler(ar *repositories.AnswerRepo) *answerHandler {
-	return &answerHandler{ar: ar}
-}
-
-func (ah *answerHandler) CreateAnswer(w http.ResponseWriter, r *http.Request) {
-	var answer models.Answer
-
-	if err := json.NewDecoder(r.Body).Decode(&answer); err != nil {
-		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+func (ah *AnswerHandler) CreateAnswer(w http.ResponseWriter, r *http.Request) {
+	questionIDStr := chi.URLParam(r, "questionID")
+	questionID, err := strconv.Atoi(questionIDStr)
+	if err != nil {
+		slog.Error("invalid question id", "err", err)
+		http.Error(w, "invalid question id", http.StatusBadRequest)
 		return
 	}
-	if err := ah.ar.Create(&answer); err != nil {
-		http.Error(w, "Failed to create answer", http.StatusInternalServerError)
+
+	var req struct {
+		UserID string `json:"user_id"`
+		Text   string `json:"text"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		slog.Error("invalid JSON", "err", err)
+		http.Error(w, "invalid JSON", http.StatusBadRequest)
+		return
+	}
+
+	answer := models.Answer{
+		QuestionID: questionID,
+		UserID:     req.UserID,
+		Text:       req.Text,
+	}
+	if err = ah.as.Create(&answer); err != nil {
+		slog.Error("failed to create answer", "err", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	json.NewEncoder(w).Encode(answer)
+	slog.Info("created answer", "id", answer.ID)
 }
 
-func (ah *answerHandler) DeleteAnswer(w http.ResponseWriter, r *http.Request) {
+func (ah *AnswerHandler) GetAnswer(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "answerID")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		http.Error(w, "Invalid question ID", http.StatusBadRequest)
+		slog.Error("invalid answer ID", "err", err)
+		http.Error(w, "invalid answer ID", http.StatusBadRequest)
 		return
 	}
 
-	if err := ah.ar.DeleteAnswerByID(id); err != nil {
-		http.Error(w, "Failed to delete answer", http.StatusInternalServerError)
-		return
+	answer, err := ah.as.GetByID(id)
+	if err != nil {
+		slog.Error("failed to get answer", "err", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
 	}
+
 	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(answer)
 }
 
-func (ah *answerHandler) GetAnswer(w http.ResponseWriter, r *http.Request) {
+func (ah *AnswerHandler) DeleteAnswer(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "answerID")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		http.Error(w, "Invalid question ID", http.StatusBadRequest)
+		slog.Error("invalid answer ID", "err", err)
+		http.Error(w, "invalid answer ID", http.StatusBadRequest)
 		return
 	}
 
-	answer, err := ah.ar.GetAnswerByID(id)
-	if err != nil {
-		http.Error(w, "Failed to delete answer", http.StatusInternalServerError)
+	if err = ah.as.DeleteByID(id); err != nil {
+		slog.Error("failed to delete answer", "err", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
+
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(*answer)
+	slog.Info("deleted answer", "id", id)
 }

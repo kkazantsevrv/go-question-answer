@@ -2,95 +2,91 @@ package handlers
 
 import (
 	"encoding/json"
+	"log/slog"
 	"net/http"
 	"strconv"
 
 	"github.com/go-chi/chi/v5"
 
 	"question-answer.com/internal/models"
-	"question-answer.com/internal/repositories"
+	"question-answer.com/internal/services"
 )
 
-type QuestionHandler interface {
-	ListQuestions(w http.ResponseWriter, r *http.Request)
-	CreateQuestions(w http.ResponseWriter, r *http.Request)
-	GetQuestionWithAnswers(w http.ResponseWriter, r *http.Request)
-	DeleteQuestion(w http.ResponseWriter, r *http.Request)
+type QuestionHandler struct {
+	qs *services.QuestionService
 }
 
-type questionHandler struct {
-	qr *repositories.QuestionRepo
+func NewQuestionHandler(qs *services.QuestionService) *QuestionHandler {
+	return &QuestionHandler{qs: qs}
 }
 
-func NewQuestionHandler(qr *repositories.QuestionRepo) *questionHandler {
-	return &questionHandler{qr: qr}
-}
-
-func (qh *questionHandler) ListQuestions(w http.ResponseWriter, r *http.Request) {
-	listQuestions, err := qh.qr.GetAll()
-
+func (qh *QuestionHandler) ListQuestions(w http.ResponseWriter, r *http.Request) {
+	allQuestions, err := qh.qs.GetAll()
 	if err != nil {
-		http.Error(w, "Failed to fetch question", http.StatusInternalServerError)
+		slog.Error("failed to fetch questions", "err", err)
+		http.Error(w, "failed to fetch questions", http.StatusBadRequest)
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(listQuestions)
+	json.NewEncoder(w).Encode(allQuestions)
 }
 
-func (qh *questionHandler) CreateQuestions(w http.ResponseWriter, r *http.Request) {
+func (qh *QuestionHandler) CreateQuestion(w http.ResponseWriter, r *http.Request) {
 	var question models.Question
+	json.NewDecoder(r.Body).Decode(&question)
 
-	if err := json.NewDecoder(r.Body).Decode(&question); err != nil {
-		http.Error(w, "Invalid JSON", http.StatusBadRequest)
-		return
-	}
-	if err := qh.qr.Create(&question); err != nil {
-		http.Error(w, "Failed to create question", http.StatusInternalServerError)
+	if err := qh.qs.Create(&question); err != nil {
+		slog.Error("failed to create question", "err", err)
+		http.Error(w, "failed to create question", http.StatusBadRequest)
 		return
 	}
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	json.NewEncoder(w).Encode(question)
+	slog.Info("Created question", "id", question.ID)
 }
 
-func (qh *questionHandler) GetQuestionWithAnswers(w http.ResponseWriter, r *http.Request) {
+func (qh *QuestionHandler) GetQuestionWithAnswers(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "questionID")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		http.Error(w, "Invalid question ID", http.StatusBadRequest)
+		slog.Error("invalid question id", "err", err)
+		http.Error(w, "invalid question id", http.StatusBadRequest)
 		return
 	}
 
-	question, answers, err := qh.qr.GetAnswerByQuestionID(id)
+	question, answers, err := qh.qs.GetWithAnswer(id)
 	if err != nil {
-		http.Error(w, "Failed to fetch answers", http.StatusInternalServerError)
+		slog.Error("failed to fetch question with answers", "err", err)
+		http.Error(w, "failed to fetch questions with answers", http.StatusBadRequest)
 		return
 	}
 
-	response := struct {
+	resp := struct {
 		Question models.Question `json:"question"`
 		Answers  []models.Answer `json:"answers"`
 	}{
 		Question: question,
 		Answers:  answers,
 	}
-
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
+	json.NewEncoder(w).Encode(resp)
 }
 
-func (qh *questionHandler) DeleteQuestion(w http.ResponseWriter, r *http.Request) {
+func (qh *QuestionHandler) DeleteQuestion(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "questionID")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		http.Error(w, "Invalid question ID", http.StatusBadRequest)
+		slog.Error("invalid question id", "err", err)
+		http.Error(w, "invalid question id", http.StatusBadRequest)
 		return
 	}
 
-	if err = qh.qr.DeleteQuestionByID(id); err != nil {
-		http.Error(w, "Failed to delete question", http.StatusInternalServerError)
+	if err := qh.qs.DeleteByID(id); err != nil {
+		slog.Error("failed to delete answer", "err", err)
+		http.Error(w, "failed to delete answer", http.StatusBadRequest)
 		return
 	}
 }
