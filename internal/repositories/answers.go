@@ -17,17 +17,18 @@ func (a *AnswerRepo) Create(answer *models.Answer) error {
 	return a.db.Create(answer).Error
 }
 
-func (a *AnswerRepo) GetAnswerByID(id int) (*models.Answer, error) {
+func (a *AnswerRepo) GetByID(id int) (*models.Answer, error) {
 	var answer models.Answer
-	if err := a.db.First(&answer, id).Error; err != nil {
-		return nil, err
-	}
-	return &answer, nil
+	err := a.db.First(&answer, id).Error
+	return &answer, err
 }
 
-func (a *AnswerRepo) DeleteAnswerByID(id int) error {
-	if err := a.db.Delete(&models.Answer{}, id).Error; err != nil {
-		return err
-	}
-	return nil
+func (a *AnswerRepo) DeleteByID(id int) error {
+	return a.db.Delete(&models.Answer{}, id).Error
+}
+
+func (a *AnswerRepo) GetByQuestionID(questionID int) ([]models.Answer, error) {
+	var answers []models.Answer
+	err := a.db.Where("question_id = ?", questionID).Find(&answers).Error
+	return answers, err
 }
