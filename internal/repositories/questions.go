@@ -25,11 +25,12 @@ func (q *QuestionRepo) GetAll() ([]models.Question, error) {
 
 func (q *QuestionRepo) GetAnswerByQuestionID(id int) (models.Question, []models.Answer, error) {
 	var question models.Question
-	var answers []models.Answer
-	if err := q.db.Where("question_id = ?", id).Find(&answers).Error; err != nil {
+	if err := q.db.First(&question, id).Error; err != nil {
 		return models.Question{}, nil, err
 	}
-	if err := q.db.First(&question, id).Error; err != nil {
+
+	var answers []models.Answer
+	if err := q.db.Where("question_id = ?", id).Find(&answers).Error; err != nil {
 		return models.Question{}, nil, err
 	}
 	return question, answers, nil
