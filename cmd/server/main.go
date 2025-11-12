@@ -17,7 +17,7 @@ import (
 func main() {
 	dsn := os.Getenv("DATABASE_URL")
 	if dsn == "" {
-		dsn = "host=localhost user=postgres password=postgres dbname=qa_db port=5432 sslmode=disable"
+		dsn = "host=localhost user=postgres password=mart2011 dbname=qa_db port=5432 sslmode=disable"
 	}
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
