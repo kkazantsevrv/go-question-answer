@@ -32,8 +32,8 @@ func main() {
 	questionService := services.NewQuestionService(answerRepo, questionRepo)
 	answerService := services.NewAnswerService(answerRepo, questionRepo)
 
-	questionHanlder := handlers.NewQuestionHandler(*questionService)
-	answerHandler := handlers.NewAnswerHandler(*answerService)
+	questionHanlder := handlers.NewQuestionHandler(questionService)
+	answerHandler := handlers.NewAnswerHandler(answerService)
 
 	r := chi.NewRouter()
 
