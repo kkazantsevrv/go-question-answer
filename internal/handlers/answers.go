@@ -12,10 +12,10 @@ import (
 )
 
 type AnswerHandler struct {
-	as *services.AnswerService
+	as services.AnswerServicer
 }
 
-func NewAnswerHandler(as *services.AnswerService) *AnswerHandler {
+func NewAnswerHandler(as services.AnswerServicer) *AnswerHandler {
 	return &AnswerHandler{as: as}
 }
 

@@ -17,7 +17,7 @@ import (
 func main() {
 	dsn := os.Getenv("DATABASE_URL")
 	if dsn == "" {
-		dsn = "host=localhost user=postgres password=postgres dbname=qa_db port=5432 sslmode=disable"
+		dsn = "host=localhost user=postgres password=mart2011 dbname=qa_db port=5432 sslmode=disable"
 	}
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
@@ -32,8 +32,8 @@ func main() {
 	questionService := services.NewQuestionService(answerRepo, questionRepo)
 	answerService := services.NewAnswerService(answerRepo, questionRepo)
 
-	questionHanlder := handlers.NewQuestionHandler(questionService)
-	answerHandler := handlers.NewAnswerHandler(answerService)
+	questionHanlder := handlers.NewQuestionHandler(*questionService)
+	answerHandler := handlers.NewAnswerHandler(*answerService)
 
 	r := chi.NewRouter()
 

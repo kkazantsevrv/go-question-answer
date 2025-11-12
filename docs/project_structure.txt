@@ -1,0 +1,827 @@
+--- Folder Structure ---
+[.git]
+    ├── COMMIT_EDITMSG
+    ├── HEAD
+    ├── [branches]
+    ├── config
+    ├── description
+    ├── [hooks]
+        ├── applypatch-msg.sample
+        ├── commit-msg.sample
+        ├── fsmonitor-watchman.sample
+        ├── post-update.sample
+        ├── pre-applypatch.sample
+        ├── pre-commit.sample
+        ├── pre-merge-commit.sample
+        ├── pre-push.sample
+        ├── pre-rebase.sample
+        ├── pre-receive.sample
+        ├── prepare-commit-msg.sample
+        ├── push-to-checkout.sample
+        ├── sendemail-validate.sample
+        └── update.sample
+    ├── index
+    ├── [info]
+        └── exclude
+    ├── [logs]
+        ├── HEAD
+        └── [refs]
+            └── [heads]
+                └── master
+    ├── [objects]
+        ├── [02]
+            └── e0ba575959a4d16f94e2792ae92ab364cdd0f3
+        ├── [03]
+            └── ffdb532b1e0bb505d932e13d96dcfabbdfbdfb
+        ├── [06]
+            └── ab7d0f9a35a7d1070711496d6ca1cb892a258f
+        ├── [0a]
+            └── d899cef66f52302851749c17f1386354f52390
+        ├── [12]
+            └── 7d61f09eed216e1ef4d377c1473576629def1b
+        ├── [14]
+            └── 08328c3ccf0ca0b16b9d3b5de0137bf9e48f37
+        ├── [17]
+            └── bc0bd39c4136a202e3bc526872b494bfb4ae2c
+        ├── [1c]
+            └── fa27596e4ecf0d51edc2f16a82f8859377a4d5
+        ├── [21]
+            └── 87d7c56c6c84e1ad939059377d6495661ee562
+        ├── [27]
+            └── 6ec7541cf9a5bad03945c3faf8cd3a69d82b06
+        ├── [35]
+            └── 1a51070f178ef4c37573925d0d106573354ed0
+        ├── [3c]
+            └── 6c3a4236b8bdd3ed1fc19b5543cc17c9773728
+        ├── [3e]
+            ├── 3206e9110aee1f3fdeb7675c145434c894533c
+            └── ec7cf5d46c299d6b67efb83299185899c0bd54
+        ├── [41]
+            └── d19a65edc618f132c48895b98b7b984013acf7
+        ├── [43]
+            └── d255c6a7ee8e6f893550e7cb37b3291764fd74
+        ├── [49]
+            └── 2be0e34cceb7d2c80013bb62d02cbc71521063
+        ├── [4c]
+            └── 83554d4d972bbe23c9c599daffd878fe9fe502
+        ├── [4e]
+            └── 4c27244bb011adbc7c63b27e318a335b1b251a
+        ├── [4f]
+            ├── 114075e8a8a0299779cae70144e1310647c4fe
+            ├── 2244e09194b39c54e3374954577a6fe37632e7
+            └── 7a2889d7d89816c04717fa9131be9c7e89f059
+        ├── [54]
+            └── 5c7c30b53b1f592bf7e72ee9e4130bcfd9147a
+        ├── [5a]
+            └── a6a1cacb768247316636b2ebe64e276ce449dd
+        ├── [6a]
+            └── 7418dd87b26fd11a3fdfe9b90efc3fc36dc741
+        ├── [76]
+            └── e967423ff914855f1d7d8407dadf1fd664dfe7
+        ├── [7c]
+            └── 76c8074474d458b1e7cd92801cb29b93f52bda
+        ├── [88]
+            └── eb137992ebb538b78fbec12d718221b1cc1ab0
+        ├── [92]
+            └── a1ce35ccf1b771083c2123579d2e8ae37df824
+        ├── [95]
+            └── ffbd334e7c55e388b371d5cb8dae09d3c7fe91
+        ├── [98]
+            └── 925debc43decf092794b2cd58dbbbd1a990360
+        ├── [99]
+            ├── 3a9a2b1805ea32b329f0273c541fa868e911e4
+            └── f9e1869939e68bfaf1718bb93d128a98917d70
+        ├── [9d]
+            └── b38ca2ee5f92bffc742689d3e2822f2df06ed9
+        ├── [a0]
+            └── c4bde7bb3231faebe4dd13362a2578e2752d66
+        ├── [a4]
+            └── 5fbf251779bace03f8359ad497ff132eb24502
+        ├── [a8]
+            └── a9f7ee6b30c55319a358b4d89cf0bea32a7f60
+        ├── [aa]
+            └── a568b94f74cdd677deaec1c3d94cbea590e53a
+        ├── [ad]
+            └── ce93a9aa4641383618e37ca9e73bf3a07fa881
+        ├── [b3]
+            └── b4782bba10ec64ff3224ea52ead430fa989e78
+        ├── [b8]
+            └── 215541fdc12d429ab46858452507516de05518
+        ├── [b9]
+            └── 270df7070cc6a5e7dbdec610a7ce4f54c47b20
+        ├── [ba]
+            └── 86e9e27c807479a2db5df6d305cb6920408b68
+        ├── [bd]
+            └── 5b38819fa32a7b597bdb31ff32e94b61a39753
+        ├── [c5]
+            └── cd4f6ca3bf93402cc614440718879b7823f962
+        ├── [c8]
+            └── e630f9a0bea3d7ce51c9ad309f7f0d925d7b6d
+        ├── [cd]
+            └── a90d1932ceaf98db406cc6b2239ea0e5c34341
+        ├── [ce]
+            └── 8c2470d5bd1204555e246ad48915d2e58be9e5
+        ├── [d1]
+            └── f60bffdd663195c06e864bb8f518d580127fd3
+        ├── [d2]
+            └── ab8a4089f505af024a925af784b14c97e54409
+        ├── [d6]
+            └── 884a71b9980d45dca4a0c29bc1e8678c02a59e
+        ├── [d9]
+            └── ef80b7e58bcf2525f94679b27591f4aede74ce
+        ├── [e0]
+            └── f11649f8edae690bf045a47ac83b08688f66f1
+        ├── [ee]
+            ├── dbbde1493d16be9adb14739a77d4724a5dfae6
+            └── e51b413309bf63b9638c962f2e08e4fe9c750e
+        ├── [f0]
+            └── 2e49e0042eb44bb92d238804a3cd3f594d2e6d
+        ├── [f1]
+            ├── 41762a5e2f9cbff02221025c2a1ed5bfa0fa7a
+            └── 85f49bd1afff30509bf487bf0567b5233de80d
+        ├── [f8]
+            └── 744c30d073a960398dc92f21aaf7cf7c63271f
+        ├── [fd]
+            └── 54d9ddf2e3b08df6ef64a997a9501cf6f8b7cb
+        ├── [ff]
+            └── 820d973f52419c090216b9b908f3d1ef461aad
+        ├── [info]
+        └── [pack]
+    └── [refs]
+        ├── [heads]
+            └── master
+        └── [tags]
+[cmd]
+    ├── [migrate]
+        └── main.go
+    └── [server]
+        └── main.go
+[docs]
+    └── .project_structure_ignore
+go.mod
+go.sum
+[internal]
+    ├── [handlers]
+        ├── answers.go
+        └── questions.go
+    ├── [models]
+        ├── answer.go
+        └── question.go
+    ├── [repositories]
+        ├── answers.go
+        └── questions.go
+    └── [services]
+        ├── answers.go
+        └── questions.go
+[migrations]
+    ├── 00001_create_questions_table.sql
+    └── 00002_create_answers_table.up.sql
+
+--- File Contents ---
+
+--- File: cmd/migrate/main.go ---
+package main
+
+import (
+	"context"
+	"flag"
+	"log/slog"
+	"os"
+	"path/filepath"
+
+	"github.com/joho/godotenv"
+	"github.com/pressly/goose/v3"
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
+)
+
+func main() {
+	if err := godotenv.Load(); err != nil {
+		slog.Warn("No .env file found")
+	}
+
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		dsn = "host=localhost user=postgres password=mart2011 dbname=qa_db port=5432 sslmode=disable"
+	}
+
+	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+	if err != nil {
+		slog.Error("failed to connect database", "err", err)
+		os.Exit(1)
+	}
+
+	sqlDB, err := db.DB()
+	if err != nil {
+		slog.Error("failed to get sql.DB", "err", err)
+		os.Exit(1)
+	}
+
+	flag.Parse()
+	command := flag.Arg(0)
+
+	goose.SetDialect("postgres")
+
+	migrationsDir := filepath.Join("..", "..", "migrations")
+
+	if err := goose.RunContext(context.Background(), command, sqlDB, migrationsDir); err != nil {
+		slog.Error("goose failed", "err", err)
+		os.Exit(1)
+	}
+}
+
+
+--- File: cmd/server/main.go ---
+package main
+
+import (
+	"fmt"
+	"log/slog"
+	"net/http"
+	"os"
+
+	"github.com/go-chi/chi/v5"
+	"gorm.io/driver/postgres"
+	"gorm.io/gorm"
+	"question-answer.com/internal/handlers"
+	"question-answer.com/internal/repositories"
+	"question-answer.com/internal/services"
+)
+
+func main() {
+	dsn := os.Getenv("DATABASE_URL")
+	if dsn == "" {
+		dsn = "host=localhost user=postgres password=mart2011 dbname=qa_db port=5432 sslmode=disable"
+	}
+
+	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+	if err != nil {
+		slog.Error("failed to connect database", "err", err)
+		os.Exit(1)
+	}
+
+	questionRepo := repositories.NewQuestionRepo(db)
+	answerRepo := repositories.NewAnswerRepo(db)
+
+	questionService := services.NewQuestionService(answerRepo, questionRepo)
+	answerService := services.NewAnswerService(answerRepo, questionRepo)
+
+	questionHanlder := handlers.NewQuestionHandler(questionService)
+	answerHandler := handlers.NewAnswerHandler(answerService)
+
+	r := chi.NewRouter()
+
+	r.Route("/questions", func(r chi.Router) {
+		r.Get("/", questionHanlder.ListQuestions)
+		r.Post("/", questionHanlder.CreateQuestion)
+
+		r.Route("/{questionID}", func(r chi.Router) {
+			r.Get("/", questionHanlder.GetQuestionWithAnswers)
+			r.Delete("/", questionHanlder.DeleteQuestion)
+		})
+	})
+
+	r.Route("/questions/{questionID}/answers", func(r chi.Router) {
+		r.Post("/", answerHandler.CreateAnswer)
+	})
+	r.Route("/answers/{answerID}", func(r chi.Router) {
+		r.Get("/", answerHandler.GetAnswer)
+		r.Delete("/", answerHandler.DeleteAnswer)
+	})
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	slog.Info(fmt.Sprintf("server starting on :%s", port))
+	if err := http.ListenAndServe(":"+port, r); err != nil {
+		slog.Error("error running server", "err", err)
+		os.Exit(1)
+	}
+}
+
+
+--- File: docs/.project_structure_ignore ---
+.git/
+
+--- File: go.mod ---
+module question-answer.com
+
+go 1.23.2
+
+require (
+	github.com/go-chi/chi/v5 v5.2.3
+	github.com/joho/godotenv v1.5.1
+	github.com/pressly/goose/v3 v3.26.0
+	gorm.io/driver/postgres v1.6.0
+	gorm.io/gorm v1.31.1
+)
+
+require (
+	github.com/jackc/pgpassfile v1.0.0 // indirect
+	github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 // indirect
+	github.com/jackc/pgx/v5 v5.7.5 // indirect
+	github.com/jackc/puddle/v2 v2.2.2 // indirect
+	github.com/jinzhu/inflection v1.0.0 // indirect
+	github.com/jinzhu/now v1.1.5 // indirect
+	github.com/mfridman/interpolate v0.0.2 // indirect
+	github.com/sethvargo/go-retry v0.3.0 // indirect
+	go.uber.org/multierr v1.11.0 // indirect
+	golang.org/x/crypto v0.40.0 // indirect
+	golang.org/x/sync v0.16.0 // indirect
+	golang.org/x/text v0.27.0 // indirect
+)
+
+
+--- File: go.sum ---
+github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
+github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkpeCY=
+github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
+github.com/go-chi/chi/v5 v5.2.3 h1:WQIt9uxdsAbgIYgid+BpYc+liqQZGMHRaUwp0JUcvdE=
+github.com/go-chi/chi/v5 v5.2.3/go.mod h1:L2yAIGWB3H+phAw1NxKwWM+7eUH/lU8pOMm5hHcoops=
+github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+github.com/jackc/pgpassfile v1.0.0 h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=
+github.com/jackc/pgpassfile v1.0.0/go.mod h1:CEx0iS5ambNFdcRtxPj5JhEz+xB6uRky5eyVu/W2HEg=
+github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
+github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761/go.mod h1:5TJZWKEWniPve33vlWYSoGYefn3gLQRzjfDlhSJ9ZKM=
+github.com/jackc/pgx/v5 v5.7.5 h1:JHGfMnQY+IEtGM63d+NGMjoRpysB2JBwDr5fsngwmJs=
+github.com/jackc/pgx/v5 v5.7.5/go.mod h1:aruU7o91Tc2q2cFp5h4uP3f6ztExVpyVv88Xl/8Vl8M=
+github.com/jackc/puddle/v2 v2.2.2 h1:PR8nw+E/1w0GLuRFSmiioY6UooMp6KJv0/61nB7icHo=
+github.com/jackc/puddle/v2 v2.2.2/go.mod h1:vriiEXHvEE654aYKXXjOvZM39qJ0q+azkZFrfEOc3H4=
+github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=
+github.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=
+github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
+github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
+github.com/joho/godotenv v1.5.1 h1:7eLL/+HRGLY0ldzfGMeQkb7vMd0as4CfYvUVzLqw0N0=
+github.com/joho/godotenv v1.5.1/go.mod h1:f4LDr5Voq0i2e/R5DDNOoa2zzDfwtkZa6DnEwAbqwq4=
+github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=
+github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D7dTCTo3Y=
+github.com/mfridman/interpolate v0.0.2 h1:pnuTK7MQIxxFz1Gr+rjSIx9u7qVjf5VOoM/u6BbAxPY=
+github.com/mfridman/interpolate v0.0.2/go.mod h1:p+7uk6oE07mpE/Ik1b8EckO0O4ZXiGAfshKBWLUM9Xg=
+github.com/ncruces/go-strftime v0.1.9 h1:bY0MQC28UADQmHmaF5dgpLmImcShSi2kHU9XLdhx/f4=
+github.com/ncruces/go-strftime v0.1.9/go.mod h1:Fwc5htZGVVkseilnfgOVb9mKy6w1naJmn9CehxcKcls=
+github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
+github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
+github.com/pressly/goose/v3 v3.26.0 h1:KJakav68jdH0WDvoAcj8+n61WqOIaPGgH0bJWS6jpmM=
+github.com/pressly/goose/v3 v3.26.0/go.mod h1:4hC1KrritdCxtuFsqgs1R4AU5bWtTAf+cnWvfhf2DNY=
+github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=
+github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
+github.com/sethvargo/go-retry v0.3.0 h1:EEt31A35QhrcRZtrYFDTBg91cqZVnFL2navjDrah2SE=
+github.com/sethvargo/go-retry v0.3.0/go.mod h1:mNX17F0C/HguQMyMyJxcnU471gOZGxCLyYaFyAZraas=
+github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
+github.com/stretchr/testify v1.3.0/go.mod h1:M5WIy9Dh21IEIfnGCwXGc5bZfKNJtfHm1UVUgZn+9EI=
+github.com/stretchr/testify v1.7.0/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=
+github.com/stretchr/testify v1.11.0 h1:ib4sjIrwZKxE5u/Japgo/7SJV3PvgjGiRNAvTVGqQl8=
+github.com/stretchr/testify v1.11.0/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
+go.uber.org/multierr v1.11.0 h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
+go.uber.org/multierr v1.11.0/go.mod h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y=
+golang.org/x/crypto v0.40.0 h1:r4x+VvoG5Fm+eJcxMaY8CQM7Lb0l1lsmjGBQ6s8BfKM=
+golang.org/x/crypto v0.40.0/go.mod h1:Qr1vMER5WyS2dfPHAlsOj01wgLbsyWtFn/aY+5+ZdxY=
+golang.org/x/exp v0.0.0-20250620022241-b7579e27df2b h1:M2rDM6z3Fhozi9O7NWsxAkg/yqS/lQJ6PmkyIV3YP+o=
+golang.org/x/exp v0.0.0-20250620022241-b7579e27df2b/go.mod h1:3//PLf8L/X+8b4vuAfHzxeRUl04Adcb341+IGKfnqS8=
+golang.org/x/sync v0.16.0 h1:ycBJEhp9p4vXvUZNszeOq0kGTPghopOL8q0fq3vstxw=
+golang.org/x/sync v0.16.0/go.mod h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=
+golang.org/x/sys v0.34.0 h1:H5Y5sJ2L2JRdyv7ROF1he/lPdvFsd0mJHFw2ThKHxLA=
+golang.org/x/sys v0.34.0/go.mod h1:BJP2sWEmIv4KK5OTEluFJCKSidICx8ciO85XgH3Ak8k=
+golang.org/x/text v0.27.0 h1:4fGWRpyh641NLlecmyl4LOe6yDdfaYNrGb2zdfo4JV4=
+golang.org/x/text v0.27.0/go.mod h1:1D28KMCvyooCX9hBiosv5Tz/+YLxj0j7XhWjpSUF7CU=
+gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
+gopkg.in/yaml.v3 v3.0.0-20200313102051-9f266ea9e77c/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
+gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
+gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
+gorm.io/driver/postgres v1.6.0 h1:2dxzU8xJ+ivvqTRph34QX+WrRaJlmfyPqXmoGVjMBa4=
+gorm.io/driver/postgres v1.6.0/go.mod h1:vUw0mrGgrTK+uPHEhAdV4sfFELrByKVGnaVRkXDhtWo=
+gorm.io/gorm v1.31.1 h1:7CA8FTFz/gRfgqgpeKIBcervUn3xSyPUmr6B2WXJ7kg=
+gorm.io/gorm v1.31.1/go.mod h1:XyQVbO2k6YkOis7C2437jSit3SsDK72s7n7rsSHd+Gs=
+modernc.org/libc v1.66.3 h1:cfCbjTUcdsKyyZZfEUKfoHcP3S0Wkvz3jgSzByEWVCQ=
+modernc.org/libc v1.66.3/go.mod h1:XD9zO8kt59cANKvHPXpx7yS2ELPheAey0vjIuZOhOU8=
+modernc.org/mathutil v1.7.1 h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=
+modernc.org/mathutil v1.7.1/go.mod h1:4p5IwJITfppl0G4sUEDtCr4DthTaT47/N3aT6MhfgJg=
+modernc.org/memory v1.11.0 h1:o4QC8aMQzmcwCK3t3Ux/ZHmwFPzE6hf2Y5LbkRs+hbI=
+modernc.org/memory v1.11.0/go.mod h1:/JP4VbVC+K5sU2wZi9bHoq2MAkCnrt2r98UGeSK7Mjw=
+modernc.org/sqlite v1.38.2 h1:Aclu7+tgjgcQVShZqim41Bbw9Cho0y/7WzYptXqkEek=
+modernc.org/sqlite v1.38.2/go.mod h1:cPTJYSlgg3Sfg046yBShXENNtPrWrDX8bsbAQBzgQ5E=
+
+
+--- File: internal/handlers/answers.go ---
+package handlers
+
+import (
+	"encoding/json"
+	"log/slog"
+	"net/http"
+	"strconv"
+
+	"github.com/go-chi/chi/v5"
+	"question-answer.com/internal/models"
+	"question-answer.com/internal/services"
+)
+
+type AnswerHandler struct {
+	as *services.AnswerService
+}
+
+func NewAnswerHandler(as *services.AnswerService) *AnswerHandler {
+	return &AnswerHandler{as: as}
+}
+
+func (ah *AnswerHandler) CreateAnswer(w http.ResponseWriter, r *http.Request) {
+	questionIDStr := chi.URLParam(r, "questionID")
+	questionID, err := strconv.Atoi(questionIDStr)
+	if err != nil {
+		slog.Error("invalid question id", "err", err)
+		http.Error(w, "invalid question id", http.StatusBadRequest)
+		return
+	}
+
+	var req struct {
+		UserID string `json:"user_id"`
+		Text   string `json:"text"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		slog.Error("invalid JSON", "err", err)
+		http.Error(w, "invalid JSON", http.StatusBadRequest)
+		return
+	}
+
+	answer := models.Answer{
+		QuestionID: questionID,
+		UserID:     req.UserID,
+		Text:       req.Text,
+	}
+	if err = ah.as.Create(&answer); err != nil {
+		slog.Error("failed to create answer", "err", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(answer)
+	slog.Info("created answer", "id", answer.ID)
+}
+
+func (ah *AnswerHandler) GetAnswer(w http.ResponseWriter, r *http.Request) {
+	idStr := chi.URLParam(r, "answerID")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		slog.Error("invalid answer ID", "err", err)
+		http.Error(w, "invalid answer ID", http.StatusBadRequest)
+		return
+	}
+
+	answer, err := ah.as.GetByID(id)
+	if err != nil {
+		slog.Error("failed to get answer", "err", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(answer)
+}
+
+func (ah *AnswerHandler) DeleteAnswer(w http.ResponseWriter, r *http.Request) {
+	idStr := chi.URLParam(r, "answerID")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		slog.Error("invalid answer ID", "err", err)
+		http.Error(w, "invalid answer ID", http.StatusBadRequest)
+		return
+	}
+
+	if err = ah.as.DeleteByID(id); err != nil {
+		slog.Error("failed to delete answer", "err", err)
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	slog.Info("deleted answer", "id", id)
+}
+
+
+--- File: internal/handlers/questions.go ---
+package handlers
+
+import (
+	"encoding/json"
+	"log/slog"
+	"net/http"
+	"strconv"
+
+	"github.com/go-chi/chi/v5"
+
+	"question-answer.com/internal/models"
+	"question-answer.com/internal/services"
+)
+
+type QuestionHandler struct {
+	qs *services.QuestionService
+}
+
+func NewQuestionHandler(qs *services.QuestionService) *QuestionHandler {
+	return &QuestionHandler{qs: qs}
+}
+
+func (qh *QuestionHandler) ListQuestions(w http.ResponseWriter, r *http.Request) {
+	allQuestions, err := qh.qs.GetAll()
+	if err != nil {
+		slog.Error("failed to fetch questions", "err", err)
+		http.Error(w, "failed to fetch questions", http.StatusBadRequest)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(allQuestions)
+}
+
+func (qh *QuestionHandler) CreateQuestion(w http.ResponseWriter, r *http.Request) {
+	var question models.Question
+	json.NewDecoder(r.Body).Decode(&question)
+
+	if err := qh.qs.Create(&question); err != nil {
+		slog.Error("failed to create question", "err", err)
+		http.Error(w, "failed to create question", http.StatusBadRequest)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(question)
+	slog.Info("Created question", "id", question.ID)
+}
+
+func (qh *QuestionHandler) GetQuestionWithAnswers(w http.ResponseWriter, r *http.Request) {
+	idStr := chi.URLParam(r, "questionID")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		slog.Error("invalid question id", "err", err)
+		http.Error(w, "invalid question id", http.StatusBadRequest)
+		return
+	}
+
+	question, answers, err := qh.qs.GetWithAnswer(id)
+	if err != nil {
+		slog.Error("failed to fetch question with answers", "err", err)
+		http.Error(w, "failed to fetch questions with answers", http.StatusBadRequest)
+		return
+	}
+
+	resp := struct {
+		Question models.Question `json:"question"`
+		Answers  []models.Answer `json:"answers"`
+	}{
+		Question: question,
+		Answers:  answers,
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(resp)
+}
+
+func (qh *QuestionHandler) DeleteQuestion(w http.ResponseWriter, r *http.Request) {
+	idStr := chi.URLParam(r, "questionID")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		slog.Error("invalid question id", "err", err)
+		http.Error(w, "invalid question id", http.StatusBadRequest)
+		return
+	}
+
+	if err := qh.qs.DeleteByID(id); err != nil {
+		slog.Error("failed to delete answer", "err", err)
+		http.Error(w, "failed to delete answer", http.StatusBadRequest)
+		return
+	}
+}
+
+
+--- File: internal/models/answer.go ---
+package models
+
+import "time"
+
+type Answer struct {
+	ID         int       `json:"id" gorm:"primaryKey"`
+	QuestionID int       `json:"question_id" gorm:"not null"`
+	UserID     string    `json:"user_id" gorm:"not null;type:uuid"`
+	Text       string    `json:"text" gorm:"not null"`
+	CreatedAt  time.Time `json:"created_at"`
+}
+
+
+--- File: internal/models/question.go ---
+package models
+
+import "time"
+
+type Question struct {
+	ID        int       `json:"id" gorm:"primaryKey"`
+	Text      string    `json:"text"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+
+--- File: internal/repositories/answers.go ---
+package repositories
+
+import (
+	"gorm.io/gorm"
+	"question-answer.com/internal/models"
+)
+
+type AnswerRepo struct {
+	db *gorm.DB
+}
+
+func NewAnswerRepo(db *gorm.DB) *AnswerRepo {
+	return &AnswerRepo{db: db}
+}
+
+func (a *AnswerRepo) Create(answer *models.Answer) error {
+	return a.db.Create(answer).Error
+}
+
+func (a *AnswerRepo) GetByID(id int) (*models.Answer, error) {
+	var answer models.Answer
+	err := a.db.First(&answer, id).Error
+	return &answer, err
+}
+
+func (a *AnswerRepo) DeleteByID(id int) error {
+	return a.db.Delete(&models.Answer{}, id).Error
+}
+
+func (a *AnswerRepo) GetByQuestionID(questionID int) ([]models.Answer, error) {
+	var answers []models.Answer
+	err := a.db.Where("question_id = ?", questionID).Find(&answers).Error
+	return answers, err
+}
+
+
+--- File: internal/repositories/questions.go ---
+package repositories
+
+import (
+	"gorm.io/gorm"
+	"question-answer.com/internal/models"
+)
+
+type QuestionRepo struct {
+	db *gorm.DB
+}
+
+func NewQuestionRepo(db *gorm.DB) *QuestionRepo {
+	return &QuestionRepo{db: db}
+}
+
+func (q *QuestionRepo) Create(question *models.Question) error {
+	return q.db.Create(question).Error
+}
+
+func (q *QuestionRepo) GetAll() ([]models.Question, error) {
+	var questions []models.Question
+	err := q.db.Find(&questions).Error
+	return questions, err
+}
+
+func (q *QuestionRepo) GetByID(id int) (*models.Question, error) {
+	var question models.Question
+	err := q.db.First(&question, id).Error
+	return &question, err
+}
+
+func (q *QuestionRepo) DeleteByID(id int) error {
+	return q.db.Delete(&models.Question{}, id).Error
+}
+
+
+--- File: internal/services/answers.go ---
+package services
+
+import (
+	"errors"
+
+	"question-answer.com/internal/models"
+	"question-answer.com/internal/repositories"
+)
+
+type AnswerService struct {
+	ar *repositories.AnswerRepo
+	qr *repositories.QuestionRepo
+}
+
+var (
+	ErrQuestionNotFound = errors.New("question not found")
+	ErrInvalidData      = errors.New("invalid data")
+)
+
+func NewAnswerService(ar *repositories.AnswerRepo, qr *repositories.QuestionRepo) *AnswerService {
+	return &AnswerService{
+		ar: ar,
+		qr: qr,
+	}
+}
+
+func (as *AnswerService) Create(answer *models.Answer) error {
+	if answer.Text == "" {
+		return ErrInvalidData
+	}
+	if _, err := as.qr.GetByID(answer.QuestionID); err != nil {
+		return err
+	}
+	return as.ar.Create(answer)
+}
+
+func (as *AnswerService) GetByID(id int) (*models.Answer, error) {
+	return as.ar.GetByID(id)
+}
+
+func (as *AnswerService) DeleteByID(id int) error {
+	return as.ar.DeleteByID(id)
+}
+
+
+--- File: internal/services/questions.go ---
+package services
+
+import (
+	"question-answer.com/internal/models"
+	"question-answer.com/internal/repositories"
+)
+
+type QuestionService struct {
+	ar *repositories.AnswerRepo
+	qr *repositories.QuestionRepo
+}
+
+func NewQuestionService(ar *repositories.AnswerRepo, qr *repositories.QuestionRepo) *QuestionService {
+	return &QuestionService{
+		ar: ar,
+		qr: qr,
+	}
+}
+
+func (qs *QuestionService) Create(question *models.Question) error {
+	if question.Text == "" {
+		return ErrInvalidData
+	}
+	return qs.qr.Create(question)
+}
+
+func (qs *QuestionService) GetAll() ([]models.Question, error) {
+	return qs.qr.GetAll()
+}
+
+func (qs *QuestionService) GetWithAnswer(id int) (models.Question, []models.Answer, error) {
+	question, err := qs.qr.GetByID(id)
+	if err != nil {
+		return models.Question{}, nil, err
+	}
+
+	answers, err := qs.ar.GetByQuestionID(id)
+	if err != nil {
+		return models.Question{}, nil, err
+	}
+	return *question, answers, nil
+}
+
+func (qs *QuestionService) DeleteByID(id int) error {
+	return qs.qr.DeleteByID(id)
+}
+
+
+--- File: migrations/00001_create_questions_table.sql ---
+-- +goose Up
+-- +goose StatementBegin
+CREATE TABLE questions (
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+-- +goose StatementEnd
+
+-- +goose Down
+-- +goose StatementBegin
+DROP TABLE questions;
+-- +goose StatementEnd
+
+--- File: migrations/00002_create_answers_table.up.sql ---
+-- +goose Up
+-- +goose StatementBegin
+CREATE TABLE answers (
+    id SERIAL PRIMARY KEY,
+    question_id INTEGER NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+    user_id UUID NOT NULL,
+    text TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+-- +goose StatementEnd
+
+-- +goose Down
+-- +goose StatementBegin
+DROP TABLE answers;
+-- +goose StatementEnd
+

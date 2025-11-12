@@ -13,10 +13,10 @@ import (
 )
 
 type QuestionHandler struct {
-	qs *services.QuestionService
+	qs services.QuestionServicer
 }
 
-func NewQuestionHandler(qs *services.QuestionService) *QuestionHandler {
+func NewQuestionHandler(qs services.QuestionServicer) *QuestionHandler {
 	return &QuestionHandler{qs: qs}
 }
 
