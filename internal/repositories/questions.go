@@ -29,6 +29,6 @@ func (q *QuestionRepo) GetByID(id int) (*models.Question, error) {
 	return &question, err
 }
 
-func (q *QuestionRepo) DeleteQuestionByID(id int) error {
+func (q *QuestionRepo) DeleteByID(id int) error {
 	return q.db.Delete(&models.Question{}, id).Error
 }
