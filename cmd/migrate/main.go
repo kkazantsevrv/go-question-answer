@@ -5,7 +5,6 @@ import (
 	"flag"
 	"log/slog"
 	"os"
-	"path/filepath"
 
 	"github.com/joho/godotenv"
 	"github.com/pressly/goose/v3"
@@ -40,7 +39,7 @@ func main() {
 
 	goose.SetDialect("postgres")
 
-	migrationsDir := filepath.Join("..", "..", "migrations")
+	migrationsDir := "./migrations"
 
 	if err := goose.RunContext(context.Background(), command, sqlDB, migrationsDir); err != nil {
 		slog.Error("goose failed", "err", err)
